@@ -31,6 +31,10 @@ android {
 
     buildTypes {
         release {
+            // Fork: same app id and key as the debug build, so it installs over it
+            // (keeping alarms) and matches Routines for the alarm control permission.
+            applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

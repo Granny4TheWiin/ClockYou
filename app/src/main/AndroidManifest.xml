@@ -15,6 +15,12 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- Lets apps signed with the same key turn alarms on/off (AlarmControlReceiver). -->
+    <permission
+        android:name="com.bnyro.clock.permission.CONTROL_ALARMS"
+        android:label="turn Clock You alarms on and off"
+        android:protectionLevel="signature" />
+
     <application
             android:name=".App"
             android:allowBackup="true"
@@ -244,6 +250,21 @@
                     android:name="android.appwidget.provider"
                     android:resource="@xml/analog_clock_widget" />
         </receiver>
+        <receiver
+            android:name=".util.receivers.AlarmControlReceiver"
+            android:exported="true"
+            android:permission="com.bnyro.clock.permission.CONTROL_ALARMS">
+            <intent-filter>
+                <action android:name="com.bnyro.clock.action.SET_ALARM_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".util.AlarmListProvider"
+            android:authorities="${applicationId}.alarmcontrol"
+            android:exported="true"
+            android:readPermission="com.bnyro.clock.permission.CONTROL_ALARMS" />
+
     </application>
 
 </manifest>
